@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  docsify:
+    build:
+      context: .
+    container_name: docsify
+    environment:
+      VIRTUAL_HOST: niq-dev.com,www.niq-dev.com
+      VIRTUAL_PORT: 3000
+      LETSENCRYPT_HOST: niq-dev.com,www.niq-dev.com
+      LETSENCRYPT_EMAIL: sakanasan20@gmail.com
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./docs:/app/docs
+    restart: unless-stopped
+    networks:
+      - nginx-proxy
+
+networks:
+  nginx-proxy:
+    external: true
